@@ -55,6 +55,11 @@ core-build:
 core-deploy:
 	$(RUN_YOCTO) $(MAKE) -C ${TQEM_BUILD_YOCTO_DIR} snapshot-deploy
 
+# Core image with SBOM and CVE list. Not part of 'all', the archiver extends the build time.
+core-sbom:
+	$(RUN_YOCTO) $(MAKE) -C ${TQEM_BUILD_YOCTO_DIR} sbom
+	$(MAKE) core-deploy
+
 toolchain:
 	$(MAKE) -C ${TQEM_BUILD_TOOLCHAIN_DIR} all \
 		BUILD_TAG=${PUBLIC_TOOLCHAIN_DOCKER_TAG} \
@@ -129,7 +134,7 @@ else
 endif
 
 .PHONY: all rebuild prepare \
-	base core core-build core-deploy toolchain \
+	base core core-build core-deploy core-sbom toolchain \
 	go-demo-app open-ui-container-app demo-bundle \
 	frontend-dev frontend-dev-check \
 	docs run-aarch64-bash \
