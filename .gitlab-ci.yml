@@ -68,12 +68,14 @@ Build All:
     echo "$LOCAL_MAKE_ENVIRONMENT" > local/environment.mk
   script:
     - make "${MAKE_TARGET}"
+    - make sbom
   artifacts:
     name: $ARTIFACT_REF
     expire_in: 1 week
     when: always
     paths:
       - build/bundles/demo/deploy/*.raucb
+      - artifacts/docs/*-sbom.json
   rules:
     - if: >
         $CI_PIPELINE_SOURCE == "merge_request_event"

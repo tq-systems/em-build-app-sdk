@@ -70,6 +70,8 @@ The Makefile supports the following commands:
 - `make go-demo-app` - Builds and deploys the Go demo application.
 - `make open-ui-container-app` - Builds and deploys the ui server app.
 - `make demo-bundle` - Builds and deploys the demo bundle.
+- `make sbom` - Merges the SBOMs of the apps and of the core image into one CycloneDX file
+  per bundle and copies it to `artifacts/docs`. Needs a bundle from a previous `make all`.
 
 ### Frontend Development
 - `make frontend-dev` - Starts a local frontend development environment for a single
