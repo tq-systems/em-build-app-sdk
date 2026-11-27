@@ -5,7 +5,7 @@ projects:
 
   yocto:
     url: https://github.com/tq-systems/em-build-yocto
-    ref: v1.2.1
+    ref: v1.5.0
 
   yocto/em-build:
     url: https://github.com/tq-systems/em-build

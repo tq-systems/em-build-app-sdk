@@ -60,9 +60,12 @@ The Makefile supports the following commands:
 ### Build Targets
 - `make prepare` - Prepares the projects by running the preparation script.
 - `make base` - Builds the base Docker image for Yocto builds.
-- `make core` - Builds the core components (Yocto build) and deploys them.
+- `make core` - Builds the core components (Yocto build) and deploys them, the core image
+  together with its SBOM.
 - `make core-build` - Builds only the core components without deployment.
 - `make core-deploy` - Deploys the core components.
+- `make core-sbom` - Builds the core image with SBOM and CVE list and deploys them. Takes
+  considerably longer than `make core`, as the source archiver runs as well.
 - `make toolchain` - Builds the complete toolchain including the Yocto SDK.
 - `make go-demo-app` - Builds and deploys the Go demo application.
 - `make open-ui-container-app` - Builds and deploys the ui server app.
