@@ -9,11 +9,11 @@ projects:
 
   yocto/em-build:
     url: https://github.com/tq-systems/em-build
-    ref: v9.0.4
+    ref: v9.1.4
 
   toolchain:
     url: https://github.com/tq-systems/em-build-toolchain
-    ref: v2.0.9
+    ref: v5.2.0
 
   apps/go-demo:
     url: https://github.com/tq-systems/em-app-go-demo
