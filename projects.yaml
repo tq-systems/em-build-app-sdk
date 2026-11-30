@@ -17,11 +17,11 @@ projects:
 
   apps/go-demo:
     url: https://github.com/tq-systems/em-app-go-demo
-    ref: v1.0.2
+    ref: v1.0.5
 
   apps/open-ui-container:
     url: https://github.com/tq-systems/em-app-open-ui-container
-    ref: v1.0.3
+    ref: v1.0.5
 
   bundles/demo:
     url: https://github.com/tq-systems/em-bundle-demo
