@@ -25,4 +25,4 @@ projects:
 
   bundles/demo:
     url: https://github.com/tq-systems/em-bundle-demo
-    ref: v1.0.0
+    ref: v1.1.0
