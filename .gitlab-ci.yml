@@ -47,6 +47,11 @@ Build All:
   stage: build
   extends:
     - .gitlab-runner-tag
+  # Module downloads against sum.golang.org drop now and then while several image builds share the
+  # host, a rerun succeeds; a broken build repeats as well.
+  retry:
+    max: 2
+    when: script_failure
   variables:
     MAKE_TARGET: "rebuild"
     JOB_SUBDIR: "full"
