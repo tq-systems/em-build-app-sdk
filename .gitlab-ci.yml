@@ -74,7 +74,7 @@ Build All:
     expire_in: 1 week
     when: always
     paths:
-      - build/bundles/demo/deploy/*.raucb
+      - build/bundles/demo/deploy/bin/*.raucb
       - artifacts/docs/*-sbom.json
   rules:
     - if: >
@@ -99,5 +99,5 @@ Simple Update Test:
     TARGET_IP: ${DEFAULT_TARGET_IP}
     TARGET_PW: ${DEFAULT_TARGET_PW}
   script: |
-    BUNDLE_PATH=$(ls -t build/bundles/demo/deploy/*.raucb | head -n 1)
+    BUNDLE_PATH=$(ls -t build/bundles/demo/deploy/bin/*.raucb | head -n 1)
     em-bundle-install.sh $TARGET_IP $BUNDLE_PATH -f -p $TARGET_PW
