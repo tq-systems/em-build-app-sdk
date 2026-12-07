@@ -1,7 +1,10 @@
 ## [{{ version }}]
 ### Added
 - make target core-sbom builds and deploys the core image with SBOM and CVE list
+- make target sbom writes the total SBOM of the demo bundle to artifacts/docs
 
 ### Changed
+- projects.yaml: update the toolchain to v5.2.0, em-build to v9.1.4, the demo bundle to v1.1.0
+  and the demo apps to v1.0.5
 - projects.yaml: update base to v3.1.5, the images build with Docker Compose 2.40 and later
 - projects.yaml: update yocto to v1.5.0

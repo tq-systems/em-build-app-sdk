@@ -47,6 +47,11 @@ Build All:
   stage: build
   extends:
     - .gitlab-runner-tag
+  # Module downloads against sum.golang.org drop now and then while several image builds share the
+  # host, a rerun succeeds; a broken build repeats as well.
+  retry:
+    max: 2
+    when: script_failure
   variables:
     MAKE_TARGET: "rebuild"
     JOB_SUBDIR: "full"
@@ -68,12 +73,14 @@ Build All:
     echo "$LOCAL_MAKE_ENVIRONMENT" > local/environment.mk
   script:
     - make "${MAKE_TARGET}"
+    - make sbom
   artifacts:
     name: $ARTIFACT_REF
     expire_in: 1 week
     when: always
     paths:
-      - build/bundles/demo/deploy/*.raucb
+      - build/bundles/demo/deploy/bin/*.raucb
+      - artifacts/docs/*-sbom.json
   rules:
     - if: >
         $CI_PIPELINE_SOURCE == "merge_request_event"
@@ -97,5 +104,5 @@ Simple Update Test:
     TARGET_IP: ${DEFAULT_TARGET_IP}
     TARGET_PW: ${DEFAULT_TARGET_PW}
   script: |
-    BUNDLE_PATH=$(ls -t build/bundles/demo/deploy/*.raucb | head -n 1)
+    BUNDLE_PATH=$(ls -t build/bundles/demo/deploy/bin/*.raucb | head -n 1)
     em-bundle-install.sh $TARGET_IP $BUNDLE_PATH -f -p $TARGET_PW

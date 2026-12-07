@@ -88,6 +88,16 @@ demo-bundle:
 	$(MAKE_AARCH64) -C ${TQEM_BUILD_BUNDLES_DIR}/demo deploy-snapshot \
 		TQEM_DEPLOYMENT_SUBDIR=${SUBDIR}
 
+# Total SBOM of the demo bundle, merged from the app SBOMs and the core image SBOM. Not part of
+# 'all', it reads the bundle and the app SBOMs of a previous build.
+sbom:
+	@[ -n '${TQEM_DOCS_ARTIFACTS_DIR}' ] || { echo "TQEM_DOCS_ARTIFACTS_DIR is empty"; exit 1; }
+	@[ -n "$(wildcard ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/bin/*.raucb)" ] \
+		|| { echo "No bundle below ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/bin, run 'make demo-bundle' first"; exit 1; }
+	$(MAKE_AARCH64) -C ${TQEM_BUILD_BUNDLES_DIR}/demo sbom
+	mkdir -p ${TQEM_DOCS_ARTIFACTS_DIR}
+	cp ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/doc/*-sbom.json ${TQEM_DOCS_ARTIFACTS_DIR}/
+
 frontend-dev:
 	./scripts/frontend-dev.sh
 
@@ -135,7 +145,7 @@ endif
 
 .PHONY: all rebuild prepare \
 	base core core-build core-deploy core-sbom toolchain \
-	go-demo-app open-ui-container-app demo-bundle \
+	go-demo-app open-ui-container-app demo-bundle sbom \
 	frontend-dev frontend-dev-check \
 	docs run-aarch64-bash \
 	clean-docker clean-core clean-toolchain clean-demo clean-docs clean

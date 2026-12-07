@@ -9,20 +9,20 @@ projects:
 
   yocto/em-build:
     url: https://github.com/tq-systems/em-build
-    ref: v9.0.4
+    ref: v9.1.4
 
   toolchain:
     url: https://github.com/tq-systems/em-build-toolchain
-    ref: v2.0.9
+    ref: v5.2.0
 
   apps/go-demo:
     url: https://github.com/tq-systems/em-app-go-demo
-    ref: v1.0.2
+    ref: v1.0.5
 
   apps/open-ui-container:
     url: https://github.com/tq-systems/em-app-open-ui-container
-    ref: v1.0.3
+    ref: v1.0.5
 
   bundles/demo:
     url: https://github.com/tq-systems/em-bundle-demo
-    ref: v1.0.0
+    ref: v1.1.0
