@@ -13,7 +13,7 @@ projects:
 
   toolchain:
     url: https://github.com/tq-systems/em-build-toolchain
-    ref: v5.2.0
+    ref: v5.3.0
 
   apps/go-demo:
     url: https://github.com/tq-systems/em-app-go-demo
@@ -25,4 +25,4 @@ projects:
 
   bundles/demo:
     url: https://github.com/tq-systems/em-bundle-demo
-    ref: v1.1.0
+    ref: v1.2.0
