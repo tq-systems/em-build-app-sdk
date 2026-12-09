@@ -92,6 +92,38 @@ Build All:
       variables:
         JOB_SUBDIR: "incremental"
 
+# Runs in the build tree of 'Build All', which stays on the one shell runner together with the
+# locally built images. Allowed to fail: an unreachable or stale vulnerability database must not
+# block the build.
+CVE Report:
+  stage: build
+  extends:
+    - .gitlab-runner-tag
+  needs: ["Build All"]
+  allow_failure: true
+  variables:
+    JOB_SUBDIR: "full"
+    GIT_CLONE_PATH: "${CI_BUILDS_DIR}/${CI_PROJECT_PATH}/${JOB_SUBDIR}"
+    GIT_STRATEGY: none
+    GITLAB_RUNNER_TAG: "tq-em-shell"
+  resource_group: ${CI_PROJECT_PATH}-${JOB_SUBDIR}
+  script:
+    - make cve-report
+  artifacts:
+    name: $ARTIFACT_REF
+    expire_in: 1 week
+    when: always
+    paths:
+      - artifacts/docs/*-vulnerabilities.json
+  rules:
+    - if: >
+        $CI_PIPELINE_SOURCE == "merge_request_event"
+        && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+      variables:
+        JOB_SUBDIR: "incremental"
+
 Simple Update Test:
   stage: integration
   extends:
