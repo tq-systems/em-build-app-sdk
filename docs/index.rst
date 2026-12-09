@@ -9,6 +9,7 @@ TQ Energy Manager App SDK
    contents/introduction
    contents/quickstart
    contents/concepts
+   contents/sbom
 
 .. toctree::
    :maxdepth: 3
