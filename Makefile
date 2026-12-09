@@ -98,6 +98,16 @@ sbom:
 	mkdir -p ${TQEM_DOCS_ARTIFACTS_DIR}
 	cp ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/doc/*-sbom.json ${TQEM_DOCS_ARTIFACTS_DIR}/
 
+# Vulnerability report of the app dependencies in the total SBOM. Not part of 'all', it reads the
+# SBOM of a previous 'make sbom' and downloads the vulnerability database.
+cve-report:
+	@[ -n '${TQEM_DOCS_ARTIFACTS_DIR}' ] || { echo "TQEM_DOCS_ARTIFACTS_DIR is empty"; exit 1; }
+	@[ -n "$(wildcard ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/doc/*-sbom.json)" ] \
+		|| { echo "No SBOM below ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/doc, run 'make sbom' first"; exit 1; }
+	$(MAKE_AARCH64) -C ${TQEM_BUILD_BUNDLES_DIR}/demo cve-report
+	mkdir -p ${TQEM_DOCS_ARTIFACTS_DIR}
+	cp ${TQEM_BUILD_BUNDLES_DIR}/demo/deploy/doc/*-vulnerabilities.json ${TQEM_DOCS_ARTIFACTS_DIR}/
+
 frontend-dev:
 	./scripts/frontend-dev.sh
 
@@ -145,7 +155,7 @@ endif
 
 .PHONY: all rebuild prepare \
 	base core core-build core-deploy core-sbom toolchain \
-	go-demo-app open-ui-container-app demo-bundle sbom \
+	go-demo-app open-ui-container-app demo-bundle sbom cve-report \
 	frontend-dev frontend-dev-check \
 	docs run-aarch64-bash \
 	clean-docker clean-core clean-toolchain clean-demo clean-docs clean
